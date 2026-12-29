@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Environment Monitor | ESP32</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Environment Monitor home">
+        <span class="brand-mark">⌁</span>
+        <span>FIELD<span class="brand-muted">/MONITOR</span></span>
+      </a>
+      <div class="topbar-right">
+        <div class="connection-chip" id="broker-chip">
+          <span class="status-dot" id="broker-dot"></span>
+          <span id="broker-label">BROKER CONNECTING</span>
+        </div>
+        <div class="connection-chip" id="device-chip">
+          <span class="status-dot" id="device-dot"></span>
+          <span id="device-label">ESP32 UNKNOWN</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> ESP32 · IOT TELEMETRY</p>
+          <h1>Environment <span>at a glance.</span></h1>
+          <p class="intro-copy">Live sensor readings from your Smart Environment Monitoring System.</p>
+        </div>
+        <div class="updated-box">
+          <span class="eyebrow">LAST RECEIVED</span>
+          <strong id="last-updated">Waiting for data</strong>
+          <span class="live-indicator"><span></span> LIVE STREAM</span>
+        </div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Current sensor readings">
+        <article class="metric-card metric-temp">
+          <div class="metric-heading"><span class="metric-icon">°</span><span class="metric-label">TEMPERATURE</span></div>
+          <div class="metric-value"><span id="temperature-value">--</span><small>°C</small></div>
+          <p class="metric-foot">DHT11 sensor</p>
+        </article>
+        <article class="metric-card metric-humidity">
+          <div class="metric-heading"><span class="metric-icon">◌</span><span class="metric-label">HUMIDITY</span></div>
+          <div class="metric-value"><span id="humidity-value">--</span><small>%</small></div>
+          <p class="metric-foot">Relative humidity</p>
+        </article>
+        <article class="metric-card metric-distance">
+          <div class="metric-heading"><span class="metric-icon">↔</span><span class="metric-label">DISTANCE</span></div>
+          <div class="metric-value"><span id="distance-value">--</span><small>cm</small></div>
+          <p class="metric-foot">HC-SR04 ultrasonic</p>
+        </article>
+        <article class="metric-card metric-motion" id="motion-card">
+          <div class="metric-heading"><span class="metric-icon">⌁</span><span class="metric-label">MOTION</span></div>
+          <div class="motion-value" id="motion-value">WAITING</div>
+          <p class="metric-foot" id="motion-foot">PIR sensor · GPIO 34</p>
+        </article>
+      </section>
+
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">LIVE ANALYTICS</p>
+          <h2>Sensor history</h2>
+        </div>
+        <span class="history-note">Last 30 received readings</span>
+      </section>
+
+      <section class="charts-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div><span class="panel-kicker">DHT11 / CHANNEL 01</span><h3>Temperature trend</h3></div>
+            <span class="chart-unit">°C</span>
+          </div>
+          <canvas id="temperature-chart" aria-label="Temperature history chart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div><span class="panel-kicker">DHT11 / CHANNEL 02</span><h3>Humidity trend</h3></div>
+            <span class="chart-unit">%</span>
+          </div>
+          <canvas id="humidity-chart" aria-label="Humidity history chart"></canvas>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel status-panel">
+          <div class="panel-heading">
+            <div><span class="panel-kicker">DEVICE HEALTH</span><h3>System status</h3></div>
+            <span class="status-symbol">◎</span>
+          </div>
+          <div class="status-row"><span>MQTT broker</span><strong id="broker-status-text">Connecting...</strong></div>
+          <div class="status-row"><span>ESP32 device</span><strong id="device-status-text">Unknown</strong></div>
+          <div class="status-row"><span>Sensor topic</span><code>home/sensors</code></div>
+          <div class="status-row"><span>Status topic</span><code>home/status</code></div>
+        </article>
+        <article class="panel payload-panel">
+          <div class="panel-heading">
+            <div><span class="panel-kicker">MQTT / PAYLOAD</span><h3>Latest message</h3></div>
+            <span class="json-badge">JSON</span>
+          </div>
+          <pre id="latest-payload">Waiting for the first sensor message...</pre>
+        </article>
+      </section>
+
+      <footer>
+        <span>ESP32 SMART ENVIRONMENT MONITORING SYSTEM</span>
+        <span>MQTT · HIVEMQ CLOUD · SOCKET.IO</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

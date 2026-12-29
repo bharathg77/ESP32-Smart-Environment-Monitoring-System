@@ -21,10 +21,10 @@ const char* ssid = wifi_name;
 const char* password = wifi password;
 
 // ---------- MQTT ----------
-const char* mqttServer = server link
+const char* mqttServer = "YOUR_HIVEMQ_HOST";
 const int mqttPort = 8883;
-const char* mqttUser = user name;
-const char* mqttPassword = password;
+const char* mqttUser = "YOUR_MQTT_USERNAME";
+const char* mqttPassword = "YOUR_MQTT_PASSWORD";
 
 WiFiClientSecure espClient;
 
@@ -142,10 +142,13 @@ void loop() {
 
     unsigned long duration = pulseIn(echo, HIGH, 30000);
 
-    if (duration == 0) {
+   float cm = -1;
+
+   if (duration == 0) {
       Serial.println("Distance: No echo received");
-    } else {
-      float cm = duration * 0.0343 / 2;
+   } else {
+       cm = duration * 0.0343 / 2;
+   }
 
       Serial.print("Distance: ");
       Serial.print(cm);
@@ -172,7 +175,7 @@ void loop() {
     json += humiString;
 
     json += ",\"motion\":\"";
-    json += motion == HIGH ? "MOTION" : "NO_MOTION";
+    json += pir_val == HIGH ? "MOTION" : "NO_MOTION";
     json += "\"";
 
     json += ",\"distance\" :";
