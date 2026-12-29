@@ -1,0 +1,19 @@
+# Secrets and credentials
+.env
+.env.*
+secrets.h
+credentials.h
+certs.h
+
+# Arduino / ESP32
+*.elf
+*.bin
+*.map
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
